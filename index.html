@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobHunt – Hitta ditt drömjobb med AI</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #fff; color: #0F172A; }
+
+    /* NAV */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 80px; height: 72px; background: #fff;
+      border-bottom: 1px solid #E2E8F0; position: sticky; top: 0; z-index: 100;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-box { background: #2563EB; color: white; width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
+    .logo-name { font-weight: 800; font-size: 20px; color: #0F172A; }
+    .nav-links { display: flex; gap: 36px; }
+    .nav-links a { text-decoration: none; color: #475569; font-size: 15px; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: #2563EB; }
+    .nav-cta { background: #2563EB; color: white; padding: 10px 22px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; transition: background .2s; }
+    .nav-cta:hover { background: #1D4ED8; }
+
+    /* LANG TOGGLE */
+    .lang-toggle { display: flex; gap: 4px; background: #F1F5F9; border-radius: 6px; padding: 3px; }
+    .lang-toggle button { background: none; border: none; padding: 4px 10px; border-radius: 4px; font-size: 13px; cursor: pointer; color: #64748B; font-weight: 500; }
+    .lang-toggle button.active { background: #fff; color: #0F172A; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+
+    /* HERO */
+    .hero {
+      background: #0F172A; padding: 100px 80px 80px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%;
+      background: #1E3A8A; opacity: 0.35; top: -100px; left: -100px; filter: blur(60px);
+    }
+    .hero::after {
+      content: ''; position: absolute; width: 500px; height: 500px; border-radius: 50%;
+      background: #1D4ED8; opacity: 0.25; bottom: -80px; right: -80px; filter: blur(60px);
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-block; background: #1E3A8A; color: #93C5FD;
+      padding: 6px 18px; border-radius: 20px; font-size: 13px; font-weight: 500; margin-bottom: 28px;
+    }
+    .hero h1 { font-size: 68px; font-weight: 800; color: #fff; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 24px; }
+    .hero h1 span { color: #60A5FA; }
+    .hero p { font-size: 19px; color: #94A3B8; max-width: 600px; margin: 0 auto 40px; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; margin-bottom: 64px; }
+    .btn-primary { background: #2563EB; color: white; padding: 14px 28px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px; transition: all .2s; }
+    .btn-primary:hover { background: #1D4ED8; transform: translateY(-1px); }
+    .btn-outline { border: 1.5px solid #475569; color: #CBD5E1; padding: 14px 28px; border-radius: 10px; text-decoration: none; font-weight: 500; font-size: 16px; transition: all .2s; }
+    .btn-outline:hover { border-color: #94A3B8; }
+    .hero-stats { display: flex; justify-content: center; gap: 0; border-top: 1px solid #1E293B; padding-top: 40px; }
+    .stat { flex: 1; max-width: 200px; padding: 0 32px; border-right: 1px solid #1E293B; }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-size: 30px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .stat-label { font-size: 13px; color: #64748B; }
+
+    /* FEATURES */
+    .features { background: #F8FAFC; padding: 100px 80px; }
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-header h2 { font-size: 42px; font-weight: 700; margin-bottom: 16px; }
+    .section-header p { font-size: 18px; color: #64748B; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card {
+      background: #fff; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.06);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,.12); }
+    .card-accent { height: 4px; }
+    .card-body { padding: 32px 36px; }
+    .card-tag { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+    .card h3 { font-size: 22px; font-weight: 700; margin-bottom: 14px; }
+    .card-desc { font-size: 14px; color: #64748B; line-height: 1.7; margin-bottom: 24px; }
+    .card-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .card-bullets li { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #475569; }
+    .bullet-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    /* HOW IT WORKS */
+    .how { background: #fff; padding: 100px 80px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; position: relative; margin-top: 64px; }
+    .steps::before {
+      content: ''; position: absolute; top: 52px; left: 25%; right: 25%;
+      height: 2px; background: linear-gradient(90deg, transparent, #E2E8F0 20%, #E2E8F0 80%, transparent);
+    }
+    .step { text-align: center; }
+    .step-circle {
+      width: 104px; height: 104px; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; margin: 0 auto 28px; font-size: 32px; font-weight: 700;
+      border: 2px solid; position: relative; z-index: 1;
+    }
+    .step h3 { font-size: 19px; font-weight: 700; margin-bottom: 12px; }
+    .step p { font-size: 14px; color: #64748B; line-height: 1.7; }
+    .step-note { text-align: center; margin-top: 48px; font-size: 14px; color: #94A3B8; }
+
+    /* INTEGRATIONS */
+    .integrations { background: #F8FAFC; padding: 80px 80px; }
+    .integration-grid { display: flex; gap: 16px; margin-top: 48px; flex-wrap: wrap; justify-content: center; }
+    .integration-card {
+      background: #fff; border: 1px solid #E2E8F0; border-radius: 12px;
+      padding: 20px 28px; min-width: 160px; text-align: center;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .integration-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.1); transform: translateY(-2px); }
+    .integration-card .brand { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .integration-card .count { font-size: 12px; color: #94A3B8; }
+
+    /* TESTIMONIALS */
+    .testimonials { background: #fff; padding: 100px 80px; }
+    .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    .testimonial-card {
+      background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px 28px 24px;
+    }
+    .stars { color: #F59E0B; font-size: 15px; margin-bottom: 14px; }
+    .quote { font-size: 15px; font-weight: 600; color: #0F172A; margin-bottom: 12px; }
+    .body-text { font-size: 13px; color: #64748B; line-height: 1.7; margin-bottom: 20px; }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .reviewer-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 15px; }
+    .reviewer-name { font-size: 13px; font-weight: 600; }
+    .reviewer-role { font-size: 12px; color: #94A3B8; }
+
+    /* CTA BANNER */
+    .cta-banner {
+      background: #0F172A; padding: 100px 80px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-banner::before {
+      content: ''; position: absolute; width: 500px; height: 500px; border-radius: 50%;
+      background: #1E3A8A; opacity: 0.4; bottom: -150px; left: -100px; filter: blur(60px);
+    }
+    .cta-banner::after {
+      content: ''; position: absolute; width: 400px; height: 400px; border-radius: 50%;
+      background: #1D4ED8; opacity: 0.3; top: -100px; right: -50px; filter: blur(60px);
+    }
+    .cta-banner h2 { font-size: 50px; font-weight: 800; color: #fff; margin-bottom: 18px; position: relative; z-index: 1; }
+    .cta-banner p { font-size: 18px; color: #94A3B8; margin-bottom: 40px; position: relative; z-index: 1; }
+    .cta-btns { display: flex; gap: 14px; justify-content: center; position: relative; z-index: 1; margin-bottom: 24px; }
+    .cta-disclaimer { font-size: 13px; color: #475569; position: relative; z-index: 1; }
+
+    /* FOOTER */
+    footer { background: #020617; padding: 64px 80px 40px; border-top: 1px solid #1E293B; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand p { font-size: 13px; color: #64748B; margin-top: 12px; line-height: 1.7; }
+    .footer-col h4 { color: #fff; font-size: 14px; font-weight: 600; margin-bottom: 18px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { color: #64748B; text-decoration: none; font-size: 13px; transition: color .2s; }
+    .footer-col ul li a:hover { color: #94A3B8; }
+    .footer-bottom { border-top: 1px solid #1E293B; padding-top: 28px; display: flex; justify-content: space-between; }
+    .footer-bottom p { font-size: 12px; color: #475569; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-box">J</div>
+    <span class="logo-name">JobHunt</span>
+  </a>
+  <div class="nav-links">
+    <a href="#features">Funktioner</a>
+    <a href="#how">Hur det fungerar</a>
+    <a href="#integrations">Integrationer</a>
+    <a href="#about">Om oss</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <div class="lang-toggle">
+      <button class="active">SV</button>
+      <button>EN</button>
+    </div>
+    <a href="#" class="nav-cta">Kom igång →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">✦ AI-driven jobbsökning ✦</div>
+    <h1>Hitta ditt <span>drömjobb</span><br>med AI-kraft</h1>
+    <p>Låt AI granska ditt CV och personliga brev — sedan söker den automatiskt igenom Indeed, LinkedIn, Arbetsförmedlingen och hundratals fler jobbsajter.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary">Börja gratis →</a>
+      <a href="#" class="btn-outline">Se demo</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">10 000+</div>
+        <div class="stat-label">Aktiva användare</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">500 000+</div>
+        <div class="stat-label">Jobbmatchningar</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Nöjda användare</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-header">
+    <h2>Allt du behöver för jobbjakt</h2>
+    <p>Kraftfulla AI-verktyg som gör din jobbsökning enklare och mer effektiv</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-accent" style="background:#2563EB"></div>
+      <div class="card-body">
+        <div class="card-tag" style="color:#2563EB">CV-GRANSKNING</div>
+        <h3>AI CV-granskning</h3>
+        <p class="card-desc">Ladda upp ditt CV och få detaljerad AI-feedback om innehåll, format och hur du kan förbättra det för att sticka ut.</p>
+        <ul class="card-bullets">
+          <li><span class="bullet-dot" style="background:#2563EB"></span>ATS-optimering</li>
+          <li><span class="bullet-dot" style="background:#2563EB"></span>Nyckelords-analys</li>
+          <li><span class="bullet-dot" style="background:#2563EB"></span>Formateringsförslag</li>
+          <li><span class="bullet-dot" style="background:#2563EB"></span>Poängsättning 0–100</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:#7C3AED"></div>
+      <div class="card-body">
+        <div class="card-tag" style="color:#7C3AED">PERSONLIGT BREV</div>
+        <h3>AI Personligt brev</h3>
+        <p class="card-desc">AI skriver och granskar ditt personliga brev, anpassat för varje specifik tjänst du söker — på svenska och engelska.</p>
+        <ul class="card-bullets">
+          <li><span class="bullet-dot" style="background:#7C3AED"></span>Jobbspecifik anpassning</li>
+          <li><span class="bullet-dot" style="background:#7C3AED"></span>Ton- och stilanalys</li>
+          <li><span class="bullet-dot" style="background:#7C3AED"></span>Flerspråksstöd (SV/EN)</li>
+          <li><span class="bullet-dot" style="background:#7C3AED"></span>Omedelbara förslag</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:#059669"></div>
+      <div class="card-body">
+        <div class="card-tag" style="color:#059669">JOBBSKANNING</div>
+        <h3>Smart jobbskanning</h3>
+        <p class="card-desc">AI söker automatiskt på hundratals jobbsajter och hittar de perfekta jobben för just dig — med matchningspoäng.</p>
+        <ul class="card-bullets">
+          <li><span class="bullet-dot" style="background:#059669"></span>Realtidsuppdateringar</li>
+          <li><span class="bullet-dot" style="background:#059669"></span>Matchningspoäng</li>
+          <li><span class="bullet-dot" style="background:#059669"></span>Personliga filter</li>
+          <li><span class="bullet-dot" style="background:#059669"></span>E-postaviseringar</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-header">
+    <h2>Hur det fungerar</h2>
+    <p>Tre enkla steg för att hitta ditt nästa jobb</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-circle" style="background:#EFF6FF;border-color:#BFDBFE;color:#2563EB">1</div>
+      <h3>Ladda upp ditt CV</h3>
+      <p>Ladda upp ditt befintliga CV eller skapa ett nytt direkt i JobHunt. Vi stödjer alla format.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle" style="background:#F5F3FF;border-color:#DDD6FE;color:#7C3AED">2</div>
+      <h3>AI analyserar allt</h3>
+      <p>Vår AI granskar ditt CV, skriver personliga brev och söker automatiskt efter matchande jobb.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle" style="background:#ECFDF5;border-color:#A7F3D0;color:#059669">3</div>
+      <h3>Få perfekta matchningar</h3>
+      <p>Få en lista med perfekt matchade jobb med ansökningshjälp och poängsättning inkluderat.</p>
+    </div>
+  </div>
+  <p class="step-note">Hela processen tar under 5 minuter &nbsp;•&nbsp; Inget kreditkort krävs</p>
+</section>
+<!-- INTEGRATIONS -->
+<section class="integrations" id="integrations">
+  <div class="section-header">
+    <h2>Söker på alla stora jobbsajter</h2>
+    <p>JobHunt skannar automatiskt hundratals källor åt dig</p>
+  </div>
+  <div class="integration-grid">
+    <div class="integration-card">
+      <div class="brand" style="color:#2164F3">indeed</div>
+      <div class="count">1M+ jobb</div>
+    </div>
+    <div class="integration-card">
+      <div class="brand" style="color:#0077B5">LinkedIn</div>
+      <div class="count">900K+ jobb</div>
+    </div>
+    <div class="integration-card">
+      <div class="brand" style="color:#006691;font-size:15px">Arbetsförmedlingen</div>
+      <div class="count">200K+ jobb</div>
+    </div>
+    <div class="integration-card">
+      <div class="brand" style="color:#0CAA41">Glassdoor</div>
+      <div class="count">500K+ jobb</div>
+    </div>
+    <div class="integration-card">
+      <div class="brand" style="color:#FF6600">Monster</div>
+      <div class="count">300K+ jobb</div>
+    </div>
+    <div class="integration-card">
+      <div class="brand" style="color:#0F172A">🌐 Webben</div>
+      <div class="count">+ 500 sajter</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header">
+    <h2>Vad våra användare säger</h2>
+    <p>Tusentals jobbjägare har redan hittat sina drömjobb</p>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="quote">"Hittade drömjobbet på 2 veckor!"</div>
+      <p class="body-text">JobHunt hittade jobb som jag aldrig hade hittat själv. AI:n förbättrade mitt CV enormt och det personliga brevet var perfekt anpassat till varje tjänst.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#2563EB">A</div>
+        <div>
+          <div class="reviewer-name">Anna Lindström</div>
+          <div class="reviewer-role">Produktdesigner, Stockholm</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="quote">"Sparade mig 20 timmar i veckan"</div>
+      <p class="body-text">Att söka jobb brukade vara ett heltidsjobb i sig. Nu gör JobHunt det mesta åt mig. Jag fick 12 intervjuer på bara en månad!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#7C3AED">M</div>
+        <div>
+          <div class="reviewer-name">Marcus Eriksson</div>
+          <div class="reviewer-role">Mjukvaruutvecklare, Göteborg</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="quote">"Bästa investeringen jag gjort"</div>
+      <p class="body-text">Som nyexaminerad visste jag inte hur jag skulle skriva mitt CV. AI:n förvandlade det totalt och jag fick mitt första jobb inom 3 veckor!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#059669">S</div>
+        <div>
+          <div class="reviewer-name">Sara Johansson</div>
+          <div class="reviewer-role">Ekonom, Malmö</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <h2>Redo att hitta ditt drömjobb idag?</h2>
+  <p>Gå med 10 000+ jobbjägare som redan hittat sina drömjobb med JobHunt.</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-primary">Starta gratis idag →</a>
+    <a href="#" class="btn-outline">Kontakta oss</a>
+  </div>
+  <p class="cta-disclaimer">Inget kreditkort &nbsp;•&nbsp; Avbryt när som helst &nbsp;•&nbsp; GDPR-kompatibel</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="margin-bottom:12px;display:inline-flex;">
+        <div class="logo-box">J</div>
+        <span class="logo-name" style="color:white">JobHunt</span>
+      </a>
+      <p>Din AI-drivna jobbsökning.<br>Hitta drömjobbet snabbare.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Produkt</h4>
+      <ul>
+        <li><a href="#">Funktioner</a></li>
+        <li><a href="#">Prissättning</a></li>
+        <li><a href="#">API</a></li>
+        <li><a href="#">Uppdateringar</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resurser</h4>
+      <ul>
+        <li><a href="#">Hjälpcenter</a></li>
+        <li><a href="#">Blogg</a></li>
+        <li><a href="#">Community</a></li>
+        <li><a href="#">Partnerskap</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Företag</h4>
+      <ul>
+        <li><a href="#">Om oss</a></li>
+        <li><a href="#">Karriär</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Juridiskt</h4>
+      <ul>
+        <li><a href="#">Integritetspolicy</a></li>
+        <li><a href="#">Användarvillkor</a></li>
+        <li><a href="#">Cookie-policy</a></li>
+        <li><a href="#">GDPR</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 JobHunt AB. Alla rättigheter förbehållna.</p>
+    <p>Made in Sweden 🇸🇪</p>
+  </div>
+</footer>
+
+</body>
+</html>
