@@ -152,6 +152,97 @@
     .footer-col ul li a:hover { color: #94A3B8; }
     .footer-bottom { border-top: 1px solid #1E293B; padding-top: 28px; display: flex; justify-content: space-between; }
     .footer-bottom p { font-size: 12px; color: #475569; }
+
+    /* HAMBURGER MENU */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #0F172A; border-radius: 2px; transition: all .3s; }
+    .mobile-menu {
+      display: none; position: fixed; top: 72px; left: 0; right: 0; bottom: 0;
+      background: #fff; z-index: 99; flex-direction: column; padding: 32px 24px;
+      border-top: 1px solid #E2E8F0; overflow-y: auto;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 18px; font-weight: 500; color: #0F172A; text-decoration: none; padding: 16px 0; border-bottom: 1px solid #F1F5F9; }
+    .mobile-menu .mobile-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+    .mobile-menu .lang-toggle { align-self: flex-start; }
+    .mobile-menu .btn-primary { text-align: center; padding: 16px; font-size: 16px; border-radius: 10px; }
+
+    /* TABLET */
+    @media (max-width: 1024px) {
+      nav { padding: 0 32px; }
+      .hero { padding: 80px 40px 60px; }
+      .hero h1 { font-size: 52px; }
+      .features, .how, .testimonials { padding: 80px 40px; }
+      .integrations { padding: 60px 40px; }
+      .cta-banner { padding: 80px 40px; }
+      footer { padding: 48px 40px 32px; }
+      .cards { gap: 16px; }
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+      .footer-grid .footer-col:nth-child(4),
+      .footer-grid .footer-col:nth-child(5) { grid-column: auto; }
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      /* NAV */
+      nav { padding: 0 20px; height: 64px; }
+      .nav-links, nav > div:last-child { display: none; }
+      .hamburger { display: flex; }
+
+      /* HERO */
+      .hero { padding: 64px 20px 48px; }
+      .hero h1 { font-size: 38px; letter-spacing: -0.5px; }
+      .hero p { font-size: 16px; }
+      .hero-btns { flex-direction: column; align-items: center; gap: 12px; }
+      .hero-btns a { width: 100%; max-width: 300px; text-align: center; }
+      .hero-stats { flex-direction: column; gap: 0; border-top: 1px solid #1E293B; padding-top: 32px; }
+      .stat { max-width: 100%; border-right: none; border-bottom: 1px solid #1E293B; padding: 20px 0; }
+      .stat:last-child { border-bottom: none; }
+      .stat-num { font-size: 26px; }
+
+      /* FEATURES */
+      .features { padding: 64px 20px; }
+      .cards { grid-template-columns: 1fr; }
+      .section-header h2 { font-size: 30px; }
+      .section-header p { font-size: 16px; }
+      .card-body { padding: 24px 24px; }
+
+      /* HOW IT WORKS */
+      .how { padding: 64px 20px; }
+      .steps { grid-template-columns: 1fr; gap: 32px; }
+      .steps::before { display: none; }
+      .step-circle { width: 80px; height: 80px; font-size: 26px; }
+
+      /* INTEGRATIONS */
+      .integrations { padding: 56px 20px; }
+      .integration-grid { gap: 12px; }
+      .integration-card { min-width: 140px; padding: 16px 20px; }
+
+      /* TESTIMONIALS */
+      .testimonials { padding: 64px 20px; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+
+      /* CTA BANNER */
+      .cta-banner { padding: 64px 20px; }
+      .cta-banner h2 { font-size: 34px; }
+      .cta-banner p { font-size: 16px; }
+      .cta-btns { flex-direction: column; align-items: center; gap: 12px; }
+      .cta-btns a { width: 100%; max-width: 300px; text-align: center; }
+
+      /* FOOTER */
+      footer { padding: 48px 20px 28px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; align-items: center; }
+    }
+
+    /* SMALL MOBILE */
+    @media (max-width: 400px) {
+      .hero h1 { font-size: 32px; }
+      .section-header h2 { font-size: 26px; }
+      .cta-banner h2 { font-size: 28px; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -175,7 +266,27 @@
     </div>
     <a href="#" class="nav-cta">Kom igång →</a>
   </div>
+  <button class="hamburger" id="hamburger" aria-label="Öppna meny" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
 </nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigeringsmeny">
+  <a href="#features" onclick="closeMobileMenu()">Funktioner</a>
+  <a href="#how" onclick="closeMobileMenu()">Hur det fungerar</a>
+  <a href="#integrations" onclick="closeMobileMenu()">Integrationer</a>
+  <a href="#about" onclick="closeMobileMenu()">Om oss</a>
+  <div class="mobile-actions">
+    <div class="lang-toggle">
+      <button class="active" onclick="setLang('sv',this)">SV</button>
+      <button onclick="setLang('en',this)">EN</button>
+    </div>
+    <a href="#" class="btn-primary" onclick="closeMobileMenu()">Kom igång →</a>
+  </div>
+</div>
 
 <!-- HERO -->
 <section class="hero">
@@ -281,6 +392,7 @@
   </div>
   <p class="step-note">Hela processen tar under 5 minuter &nbsp;•&nbsp; Inget kreditkort krävs</p>
 </section>
+
 <!-- INTEGRATIONS -->
 <section class="integrations" id="integrations">
   <div class="section-header">
@@ -425,5 +537,93 @@
   </div>
 </footer>
 
+<script>
+  // Hamburger toggle
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', function() {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen);
+    // Animate hamburger to X
+    const spans = hamburger.querySelectorAll('span');
+    if (isOpen) {
+      spans[0].style.transform = 'translateY(7px) rotate(45deg)';
+      spans[1].style.opacity = '0';
+      spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+      document.body.style.overflow = 'hidden';
+    } else {
+      spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+      document.body.style.overflow = '';
+    }
+  });
+
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    const spans = hamburger.querySelectorAll('span');
+    spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+    document.body.style.overflow = '';
+  }
+
+  // Language toggle
+  const svContent = {
+    badge: '✦ AI-driven jobbsökning ✦',
+    h1: 'Hitta ditt <span>drömjobb</span><br>med AI-kraft',
+    heroPara: 'Låt AI granska ditt CV och personliga brev — sedan söker den automatiskt igenom Indeed, LinkedIn, Arbetsförmedlingen och hundratals fler jobbsajter.',
+    heroBtn1: 'Börja gratis →',
+    heroBtn2: 'Se demo',
+    navCta: 'Kom igång →',
+    mobileNavCta: 'Kom igång →',
+  };
+  const enContent = {
+    badge: '✦ AI-powered job search ✦',
+    h1: 'Find your <span>dream job</span><br>with AI power',
+    heroPara: 'Let AI review your CV and cover letter — then it automatically scans Indeed, LinkedIn, Arbetsförmedlingen and hundreds more job sites.',
+    heroBtn1: 'Start free →',
+    heroBtn2: 'See demo',
+    navCta: 'Get started →',
+    mobileNavCta: 'Get started →',
+  };
+
+  function setLang(lang, btn) {
+    // Update all lang toggle buttons
+    document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.lang-toggle button').forEach(b => {
+      if ((lang === 'sv' && b.textContent === 'SV') || (lang === 'en' && b.textContent === 'EN')) {
+        b.classList.add('active');
+      }
+    });
+
+    const c = lang === 'sv' ? svContent : enContent;
+    const badge = document.querySelector('.hero-badge');
+    const h1 = document.querySelector('.hero h1');
+    const heroPara = document.querySelector('.hero p');
+    const heroBtns = document.querySelectorAll('.hero-btns a');
+    const navCtas = document.querySelectorAll('.nav-cta');
+
+    if (badge) badge.textContent = c.badge;
+    if (h1) h1.innerHTML = c.h1;
+    if (heroPara) heroPara.textContent = c.heroPara;
+    if (heroBtns[0]) heroBtns[0].textContent = c.heroBtn1;
+    if (heroBtns[1]) heroBtns[1].textContent = c.heroBtn2;
+    navCtas.forEach(el => el.textContent = c.navCta);
+
+    document.documentElement.lang = lang;
+  }
+
+  // Wire up desktop lang toggles
+  document.querySelectorAll('.lang-toggle').forEach(toggleGroup => {
+    toggleGroup.querySelectorAll('button').forEach(btn => {
+      if (!btn.getAttribute('onclick')) {
+        btn.addEventListener('click', function() {
+          const lang = this.textContent === 'SV' ? 'sv' : 'en';
+          setLang(lang, this);
+        });
+      }
+    });
+  });
+</script>
 </body>
 </html>
+
